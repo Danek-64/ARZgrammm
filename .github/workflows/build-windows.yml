@@ -1,0 +1,110 @@
+name: Build ARZGram for Windows
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arzgram-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-x64:
+    name: Windows x64 Release
+    runs-on: windows-2022
+    timeout-minutes: 360
+
+    steps:
+      - name: Check out source and submodules
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.10'
+
+      - name: Prepare third-party libraries
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          if errorlevel 1 exit /b 1
+          call Telegram\build\prepare\win.bat silent
+
+      - name: Configure ARZGram
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          if errorlevel 1 exit /b 1
+          cd Telegram
+          call configure.bat x64 -D TDESKTOP_API_ID=2040 -D TDESKTOP_API_HASH=b18441a1ff607e10a989891a5462e627
+
+      - name: Build ARZGram
+        shell: cmd
+        run: |
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
+          if errorlevel 1 exit /b 1
+          cmake --build out --config Release --target Telegram --parallel 2
+
+      - name: Package installer and portable build
+        shell: pwsh
+        run: |
+          $releaseDir = Join-Path $env:GITHUB_WORKSPACE 'out\Release'
+          $exePath = Join-Path $releaseDir 'ARZGram.exe'
+          if (-not (Test-Path -LiteralPath $exePath)) {
+            throw "Build did not produce $exePath"
+          }
+
+          $versionLine = Get-Content -LiteralPath 'Telegram\build\version' |
+            Where-Object { $_ -match '^AppVersionStrSmall\s+' } |
+            Select-Object -First 1
+          if (-not $versionLine) {
+            throw 'Could not read AppVersionStrSmall from Telegram/build/version.'
+          }
+          $version = ($versionLine -split '\s+', 2)[1]
+
+          $isccPath = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path -LiteralPath $isccPath)) {
+            throw "Inno Setup compiler not found: $isccPath"
+          }
+          $isccArgs = @(
+            "/dMyAppVersion=$version"
+            "/dMyAppVersionZero=$version"
+            "/dMyAppVersionFull=$version"
+            "/dReleasePath=$releaseDir"
+            '/dMyBuildTarget=win64'
+            "/dMyOutputBaseFilename=ARZGram-Setup-x64-$version"
+            'Telegram\build\setup.iss'
+          )
+          & $isccPath @isccArgs
+          if ($LASTEXITCODE -ne 0) {
+            throw "Inno Setup failed with exit code $LASTEXITCODE"
+          }
+
+          $distDir = Join-Path $env:GITHUB_WORKSPACE 'dist'
+          $portableDir = Join-Path $distDir 'ARZGram-Portable'
+          New-Item -ItemType Directory -Path $portableDir -Force | Out-Null
+          Copy-Item -LiteralPath $exePath -Destination $portableDir
+          $modulesDir = Join-Path $releaseDir 'modules'
+          $widgetHelper = Join-Path $modulesDir 'x64\TelegramWidgetHelper.exe'
+          if (-not (Test-Path -LiteralPath $widgetHelper)) {
+            throw "Build did not produce the widget helper: $widgetHelper"
+          }
+          Copy-Item -LiteralPath $modulesDir -Destination $portableDir -Recurse
+          $portableZip = Join-Path $distDir "ARZGram-Portable-win-x64-$version.zip"
+          Compress-Archive -Path (Join-Path $portableDir '*') -DestinationPath $portableZip -CompressionLevel Optimal -Force
+
+      - name: Upload Windows packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: ARZGram-Windows-x64
+          if-no-files-found: error
+          path: |
+            out/Release/ARZGram-Setup-x64-*.exe
+            dist/ARZGram-Portable-win-x64-*.zip

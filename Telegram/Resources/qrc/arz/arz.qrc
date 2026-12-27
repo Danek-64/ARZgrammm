@@ -1,0 +1,36 @@
+<RCC>
+    <qresource prefix="/gui">
+        <file alias="art/arz/alt/app.png">../../art/arz/alt/app.png</file>
+        <file alias="art/arz/alt/app_icon.ico">../../art/arz/alt/app_icon.ico</file>
+        <file alias="art/arz/bard/app.png">../../art/arz/bard/app.png</file>
+        <file alias="art/arz/bard/app_icon.ico">../../art/arz/bard/app_icon.ico</file>
+        <file alias="art/arz/chibi/app.png">../../art/arz/chibi/app.png</file>
+        <file alias="art/arz/chibi/app_icon.ico">../../art/arz/chibi/app_icon.ico</file>
+        <file alias="art/arz/chibi2/app.png">../../art/arz/chibi2/app.png</file>
+        <file alias="art/arz/chibi2/app_icon.ico">../../art/arz/chibi2/app_icon.ico</file>
+        <file alias="art/arz/default/app.png">../../art/arz/default/app.png</file>
+        <file alias="art/arz/default/app_icon.ico">../../art/arz/default/app_icon.ico</file>
+        <file alias="art/arz/discord/app.png">../../art/arz/discord/app.png</file>
+        <file alias="art/arz/discord/app_icon.ico">../../art/arz/discord/app_icon.ico</file>
+        <file alias="art/arz/extera/app.png">../../art/arz/extera/app.png</file>
+        <file alias="art/arz/extera/app_icon.ico">../../art/arz/extera/app_icon.ico</file>
+        <file alias="art/arz/extera2/app.png">../../art/arz/extera2/app.png</file>
+        <file alias="art/arz/extera2/app_icon.ico">../../art/arz/extera2/app_icon.ico</file>
+        <file alias="art/arz/nothing/app.png">../../art/arz/nothing/app.png</file>
+        <file alias="art/arz/nothing/app_icon.ico">../../art/arz/nothing/app_icon.ico</file>
+        <file alias="art/arz/spotify/app.png">../../art/arz/spotify/app.png</file>
+        <file alias="art/arz/spotify/app_icon.ico">../../art/arz/spotify/app_icon.ico</file>
+        <file alias="art/arz/win95/app.png">../../art/arz/win95/app.png</file>
+        <file alias="art/arz/win95/app_icon.ico">../../art/arz/win95/app_icon.ico</file>
+        <file alias="art/arz/yaplus/app.png">../../art/arz/yaplus/app.png</file>
+        <file alias="art/arz/yaplus/app_icon.ico">../../art/arz/yaplus/app_icon.ico</file>
+        <file alias="icons/arz/nocover.svg">../../icons/arz/nocover.svg</file>
+        <file alias="icons/arz/donates/boosty.svg">../../icons/arz/donates/boosty.svg</file>
+        <file alias="icons/arz/donates/ton.svg">../../icons/arz/donates/ton.svg</file>
+        <file alias="icons/arz/donates/bitcoin.svg">../../icons/arz/donates/bitcoin.svg</file>
+        <file alias="icons/arz/donates/ethereum.svg">../../icons/arz/donates/ethereum.svg</file>
+        <file alias="icons/arz/donates/solana.svg">../../icons/arz/donates/solana.svg</file>
+        <file alias="icons/arz/donates/tron.svg">../../icons/arz/donates/tron.svg</file>
+        <file alias="icons/arz/donates/support_logo.svg">../../icons/arz/donates/support_logo.svg</file>
+    </qresource>
+</RCC>

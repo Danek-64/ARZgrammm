@@ -1,0 +1,90 @@
+/*
+ * This is the source code of ARZGram for Desktop.
+ *
+ * We do not and cannot prevent the use of our code,
+ * but be respectful and credit the original author.
+ *
+ * Copyright @Radolyn, 2025
+ */
+
+using "ui/colors.palette";
+using "ui/chat/chat.style";
+using "ui/widgets/widgets.style";
+using "dialogs/dialogs.style";
+
+arzGhostIcon: icon {{ "arz/ghost", menuIconColor }};
+arzGhostModeGlobalIcon: icon {{ "arz/ghost_mode_global", historyPeerUserpicFg }};
+arzEditsHistoryIcon: icon {{ "arz/edits_history", menuIconColor }};
+arzLReadMenuIcon: icon {{ "arz/lread", menuIconColor }};
+arzSReadMenuIcon: icon {{ "arz/sread", menuIconColor }};
+arzStreamerModeMenuIcon: icon {{ "arz/streamer", menuIconColor }};
+arzMenuIconTTLAny: icon {{ "menu/auto_delete_plain", menuIconColor }};
+arzToBeginningMenuIcon: icon {{ "arz/to_beginning", menuIconColor }};
+arzRepeatMenuIcon: icon {{ "arz/repeat", menuIconColor }};
+arzContactsMutualIcon: icon {{ "arz/contacts_mutual", contactsStatusFg }};
+arzContactsMutualIconOver: icon {{ "arz/contacts_mutual", contactsStatusFgOver }};
+
+messageFieldAttachIcon: icon {{ "arz/message_field/attach", menuIconColor }};
+messageFieldCommandsIcon: icon {{ "arz/message_field/commands", menuIconColor }};
+messageFieldEmojiIcon: icon {{ "arz/message_field/emoji", menuIconColor }};
+messageFieldVoiceIcon: icon {{ "arz/message_field/voice", menuIconColor }};
+messageFieldTTLIcon: icon {{ "arz/message_field/ttl", menuIconColor }};
+messageFieldCocoonAiIcon: icon{
+	{ size(24px, 24px), transparent },
+	{ "chat/ai_letters-20x20", menuIconColor, point(2px, 2px) },
+	{ "chat/ai_star1-20x20", menuIconColor, point(2px, 2px) },
+	{ "chat/ai_star2-20x20", menuIconColor, point(2px, 2px) },
+};
+
+inChannelBadgeIcon: icon {{ "arz/channel", msgInDateFg }};
+inChannelBadgeSelectedIcon: icon {{ "arz/channel", msgInDateFgSelected }};
+outChannelBadgeIcon: icon {{ "arz/channel", msgOutDateFg }};
+outChannelBadgeSelectedIcon: icon {{ "arz/channel", msgOutDateFgSelected }};
+
+infoExteraOfficialBadge: icon {{ "arz/extera_official", profileVerifiedCheckBg }};
+infoExteraSupporterBadge: icon {{ "arz/extera_badge", profileVerifiedCheckBg }};
+
+winEnterWithGuestIcon: icon {{ "arz/ghost_tray", windowFg }};
+
+editedIcon: IconEmoji{
+    icon: icon{{ "arz/edited", windowFg }};
+    padding: margins(-2px, 0px, -2px, 0px);
+    useIconColor: false;
+}
+
+deletedIcon: IconEmoji{
+    icon: icon{{ "arz/trash_bin", windowFg }};
+    padding: margins(-2px, 0px, -2px, 0px);
+    useIconColor: false;
+}
+
+burntIcon: IconEmoji{
+    icon: icon{{ "arz/burnt", windowFg }};
+    padding: margins(-2px, 0px, -2px, 0px);
+    useIconColor: false;
+}
+
+dialogsExteraOfficialIcon: ThreeStateIcon {
+	icon: icon {{ "arz/dialogs_extera_official", dialogsVerifiedIconBg }};
+	over: icon {{ "arz/dialogs_extera_official", dialogsVerifiedIconBgOver }};
+	active: icon {{ "arz/dialogs_extera_official", dialogsVerifiedIconBgActive }};
+}
+dialogsExteraSupporterIcon: ThreeStateIcon {
+	icon: icon {{ "arz/dialogs_extera_supporter", dialogsVerifiedIconBg }};
+	over: icon {{ "arz/dialogs_extera_supporter", dialogsVerifiedIconBgOver }};
+	active: icon {{ "arz/dialogs_extera_supporter", dialogsVerifiedIconBgActive }};
+}
+
+arzHistoryFileInPlugin: icon {{ "arz/history_file_plugin", historyFileInIconFg }};
+arzHistoryFileInPluginSelected: icon {{ "arz/history_file_plugin", historyFileInIconFgSelected }};
+arzHistoryFileOutPlugin: icon {{ "arz/history_file_plugin", historyFileOutIconFg }};
+arzHistoryFileOutPluginSelected: icon {{ "arz/history_file_plugin", historyFileOutIconFgSelected }};
+
+arzHistoryForwardsTop: -18px;
+arzHistoryForwardsInIcon: icon {{ "mini_forward", msgInDateFg }};
+arzHistoryForwardsInSelectedIcon: icon {{ "mini_forward", msgInDateFgSelected }};
+arzHistoryForwardsOutIcon: icon {{ "mini_forward", historyOutIconFg }};
+arzHistoryForwardsOutSelectedIcon: icon {{ "mini_forward", historyOutIconFgSelected }};
+arzHistoryForwardsInvertedIcon: icon {{ "mini_forward", historySendingInvertedIconFg }};
+
+menuIconClearAttention: icon {{ "menu/clear", menuIconAttentionColor }};
