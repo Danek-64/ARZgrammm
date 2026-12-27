@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: arzgram-windows-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   windows-x64:
@@ -55,7 +55,7 @@ jobs:
       - name: Package installer and portable build
         shell: pwsh
         run: |
-          $releaseDir = Join-Path $env:GITHUB_WORKSPACE 'out\Release'
+          $releaseDir = Join-Path $env:GITHUB_WORKSPACE 'Telegram\out\Release'
           $exePath = Join-Path $releaseDir 'ARZGram.exe'
           if (-not (Test-Path -LiteralPath $exePath)) {
             throw "Build did not produce $exePath"
@@ -106,5 +106,5 @@ jobs:
           name: ARZGram-Windows-x64
           if-no-files-found: error
           path: |
-            out/Release/ARZGram-Setup-x64-*.exe
+            Telegram/out/Release/ARZGram-Setup-x64-*.exe
             dist/ARZGram-Portable-win-x64-*.zip
