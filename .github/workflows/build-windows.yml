@@ -50,6 +50,7 @@ jobs:
         run: |
           call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" -vcvars_ver=14.44
           if errorlevel 1 exit /b 1
+          cd Telegram
           cmake --build out --config Release --target Telegram --parallel 2
 
       - name: Package installer and portable build
