@@ -35,24 +35,11 @@ The following pull requests will be closed:
 See [folder with instructions][build_instructions] for details on the various build
 environments.
 
-## Pull upstream changes into your fork regularly
+## Keep your fork up to date
 
-To pull in upstream changes:
-
-    git remote add upstream https://github.com/AyuGram/AyuGramDesktop.git
-    git fetch upstream dev
-
-Check the log to be sure that you actually want the changes, before merging:
-
-    git log upstream/dev
-
-Then rebase your changes on the latest commits in the `master` branch:
-
-    git rebase upstream/dev
-
-After that, you have to force push your commits:
-
-    git push --force
+Upstream changes are reviewed and merged by the ARZGram maintainers. Contributors
+should fork the ARZGram repository and submit a pull request instead of rebasing
+or force-pushing the main branch.
 
 For more info, see [GitHub Help][help_fork_repo].
 
